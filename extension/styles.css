@@ -1,3 +1,4 @@
-.lux-link { display: inline-block; margin-left: 6px; vertical-align: middle; line-height: 0; text-decoration: none !important; }
-.lux-link img { width: 16px; height: 16px; border-radius: 4px; transition: transform .15s ease, box-shadow .15s ease; }
-.lux-link:hover img { transform: scale(1.25); box-shadow: 0 0 0 2px rgba(245, 184, 46, .45); }
+.lux-link { display: inline-block; margin-left: 5px; vertical-align: middle; line-height: 0; color: #2563eb !important; text-decoration: none !important; }
+.lux-link svg { display: inline-block; transition: transform .15s ease; }
+.lux-link:hover { color: #1d4ed8 !important; }
+.lux-link:hover svg { transform: scale(1.2); }
