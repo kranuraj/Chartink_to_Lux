@@ -1,29 +1,27 @@
-# Generates the extension icons: dark rounded tile, gold candlesticks and a rising line.
+# Generates the extension logo: blue gradient tile with a bold white "L" whose foot rises like a chart.
 from PIL import Image, ImageDraw
-S = 512
-def tile(size):
-    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    # vertical gradient background
+S = 1024
+def logo():
     grad = Image.new("RGBA", (S, S))
-    gd = ImageDraw.Draw(grad)
-    for y in range(S):
-        t = y / S
-        gd.line([(0, y), (S, y)], fill=(int(20 + 10*t), int(24 + 6*t), int(48 - 14*t), 255))
+    g = ImageDraw.Draw(grad)
+    for i in range(S * 2):  # diagonal gradient: #3B82F6 -> #1E3A8A
+        t = i / (S * 2)
+        c = (int(59 + (30-59)*t), int(130 + (58-130)*t), int(246 + (138-246)*t), 255)
+        g.line([(i, 0), (0, i)], fill=c, width=2)
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     mask = Image.new("L", (S, S), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, S-1, S-1], radius=112, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, S-1, S-1], radius=230, fill=255)
     img.paste(grad, (0, 0), mask)
-    gold, green, red = (245, 184, 46), (34, 197, 94), (239, 68, 68)
-    # candles: (x, wick_top, wick_bot, body_top, body_bot, color)
-    candles = [(130, 300, 420, 330, 395, red), (230, 220, 380, 250, 345, green), (330, 150, 320, 180, 280, green)]
-    for x, wt, wb, bt, bb, c in candles:
-        d.line([(x, wt), (x, wb)], fill=c, width=14)
-        d.rounded_rectangle([x-34, bt, x+34, bb], radius=10, fill=c)
-    # rising gold arrow line
-    pts = [(80, 380), (190, 290), (280, 320), (420, 130)]
-    d.line(pts, fill=gold, width=30, joint="curve")
-    d.polygon([(440, 100), (370, 125), (430, 185)], fill=gold)
-    return img.resize((size, size), Image.LANCZOS)
-for s in (16, 32, 48, 128):
-    tile(s).save(f"extension/icons/icon{s}.png")
-tile(512).save("extension/icons/icon512.png")
+    d = ImageDraw.Draw(img)
+    w = 150
+    # vertical stem of the L
+    d.rounded_rectangle([300, 210, 300 + w, 800], radius=w//2, fill="white")
+    # foot of the L rising to the right, like an uptrend
+    d.line([(375, 725), (560, 725), (760, 520)], fill="white", width=w, joint="curve")
+    d.ellipse([375 - w//2, 725 - w//2, 375 + w//2, 725 + w//2], fill="white")
+    # arrow head
+    d.polygon([(840, 420), (660, 470), (800, 610)], fill="white")
+    return img
+big = logo()
+for s in (16, 32, 48, 128, 512):
+    big.resize((s, s), Image.LANCZOS).save(f"extension/icons/icon{s}.png")
