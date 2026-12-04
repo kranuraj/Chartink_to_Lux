@@ -2,7 +2,7 @@
 
 # Chartink to Lux
 
-A Chrome extension that puts a small external-link icon next to every NSE stock symbol on [Chartink](https://chartink.com).
+A Chrome extension that puts a small blue "L" badge next to every NSE stock symbol on [Chartink](https://chartink.com).
 Click the icon to open that stock's chart on Lux in a new tab:
 
 ```
